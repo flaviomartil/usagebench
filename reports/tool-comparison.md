@@ -5,7 +5,7 @@ Expected values are in each tool's terms (see the script docstring). `n/a` = the
 
 Versions: ccusage 20.1.2, tokscale 4.24.0
 
-splitrail: edge case reported, fix proposed upstream (Piebald-AI/splitrail#314)
+splitrail: edge case reported, fix merged upstream (Piebald-AI/splitrail#314)
 
 | fixture | tool | tool totals | expected | result |
 |---|---|---|---|---|
