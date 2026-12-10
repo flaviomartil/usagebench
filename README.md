@@ -9,6 +9,17 @@ anonymized real logs with pinned expected totals, a reference parser, and a reco
 that matters for token counting. The CLI has no network code and only reads your logs (the one exception,
 `audit --fix --yes`, rewrites a file you choose to redact and keeps a backup).
 
+## Upstream impact
+
+Status as of 2026-12-10.
+
+- Bug fix, merged: [Piebald-AI/splitrail#314](https://github.com/Piebald-AI/splitrail/pull/314) stops charging tokens again for re-emitted `token_count` events in Codex logs.
+- Feature, merged: [Piebald-AI/splitrail#313](https://github.com/Piebald-AI/splitrail/pull/313) warns when Claude Code's `cleanupPeriodDays` setting may delete older usage history.
+- Bug fix, merged: [kenn-io/agentsview#3666](https://github.com/kenn-io/agentsview/pull/3666) stops counting an Antigravity CLI auto-injected nudge as a user turn (session classification, not token totals).
+- Issue report, fix in review: [ccusage/ccusage#2672](https://github.com/ccusage/ccusage/issues/2672) on cache writes from zeroed compaction copies; a ccusage maintainer opened [#2681](https://github.com/ccusage/ccusage/pull/2681) following the proposed approach (not merged yet).
+- Comment on an existing issue, open: [anthropics/claude-code#95555](https://github.com/anthropics/claude-code/issues/95555), zeroed usage counters reproduced on 2.1.321 and pinned as a fixture.
+- Bug fix, in review: [phuryn/claude-usage#191](https://github.com/phuryn/claude-usage/pull/191) prices retired Opus 4 and 4.1 at their own rate.
+
 What it gives you:
 
 - **Conformance fixtures** with expected totals, cross-checked by the TypeScript parser, the Python fixture tool and an
@@ -66,18 +77,10 @@ Install once with `npm install -g usagebench`; the hook then runs offline and st
 |---|---|---|---|
 | ccusage | 20.1.2 | 10/10 | |
 | tokscale | 4.24.0 | 10/10 | |
-| splitrail | 3.13.1 | | edge case found in 3.13.1; fix proposed in [Piebald-AI/splitrail#314](https://github.com/Piebald-AI/splitrail/pull/314) (in review) |
+| splitrail | 3.13.1 | | edge case found in 3.13.1; fix merged in [Piebald-AI/splitrail#314](https://github.com/Piebald-AI/splitrail/pull/314) |
 
 10 Claude Code and Codex fixture files, 2 of them synthetic; the claude-code#95555 case is one case made of two files
 (`.original` + `.continued`), each with its own `.expected.json`. The tool results above cover all of them. agy is not compared because none of these tools reads its log format. Full numbers: [reports/tool-comparison.md](reports/tool-comparison.md).
-
-### Upstream issues & PRs
-
-- [anthropics/claude-code#95555](https://github.com/anthropics/claude-code/issues/95555): zeroed usage on compaction copies, reproduced on 2.1.321 and pinned as a fixture (open)
-- [Piebald-AI/splitrail#314](https://github.com/Piebald-AI/splitrail/pull/314): Codex re-emitted `token_count` events (open)
-- [Piebald-AI/splitrail#313](https://github.com/Piebald-AI/splitrail/pull/313): `cleanupPeriodDays` warning (open)
-- [phuryn/claude-usage#191](https://github.com/phuryn/claude-usage/pull/191): retired Opus 4 / 4.1 pricing (open)
-- [kenn-io/agentsview#3666](https://github.com/kenn-io/agentsview/pull/3666): Antigravity CLI headless nudge (open)
 
 ### Badge for trackers
 
